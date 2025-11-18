@@ -1,0 +1,70 @@
+# Compilador y flags
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -Iinclude
+LDFLAGS = -lm
+
+# Directorios
+SRC_DIR = src
+INC_DIR = include
+OBJ_DIR = obj
+
+# Archivos
+SOURCES = $(SRC_DIR)/main.c $(SRC_DIR)/integracion.c $(SRC_DIR)/densidades.c
+OBJECTS = $(OBJ_DIR)/main.o $(OBJ_DIR)/integracion.o $(OBJ_DIR)/densidades.o
+EXECUTABLE = integral_triple
+
+# Regla principal: compilar el ejecutable
+all: $(OBJ_DIR) $(EXECUTABLE)
+
+# Crear directorio de objetos si no existe
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
+
+# Regla para crear el ejecutable
+$(EXECUTABLE): $(OBJECTS)
+	$(CC) $(OBJECTS) -o $(EXECUTABLE) $(LDFLAGS)
+	@echo ""
+	@echo "=== Compilación exitosa ==="
+	@echo "Ejecutable creado: ./$(EXECUTABLE)"
+	@echo "Para ejecutar: ./$(EXECUTABLE)"
+	@echo ""
+
+# Reglas para compilar archivos objeto
+$(OBJ_DIR)/main.o: $(SRC_DIR)/main.c $(INC_DIR)/integracion.h $(INC_DIR)/densidades.h
+	$(CC) $(CFLAGS) -c $(SRC_DIR)/main.c -o $(OBJ_DIR)/main.o
+
+$(OBJ_DIR)/integracion.o: $(SRC_DIR)/integracion.c $(INC_DIR)/integracion.h $(INC_DIR)/densidades.h
+	$(CC) $(CFLAGS) -c $(SRC_DIR)/integracion.c -o $(OBJ_DIR)/integracion.o
+
+$(OBJ_DIR)/densidades.o: $(SRC_DIR)/densidades.c $(INC_DIR)/densidades.h
+	$(CC) $(CFLAGS) -c $(SRC_DIR)/densidades.c -o $(OBJ_DIR)/densidades.o
+
+# Regla para limpiar archivos generados
+clean:
+	rm -rf $(OBJ_DIR)
+	rm -f $(EXECUTABLE)
+	rm -f resultados.csv
+	@echo "Archivos de compilación eliminados"
+
+# Regla para limpiar solo objetos (mantener ejecutable)
+clean-obj:
+	rm -rf $(OBJ_DIR)
+	@echo "Archivos objeto eliminados"
+
+# Regla para ejecutar el programa
+run: $(EXECUTABLE)
+	./$(EXECUTABLE)
+
+# Ayuda
+help:
+	@echo "Makefile para proyecto de integración triple"
+	@echo ""
+	@echo "Uso:"
+	@echo "  make          - Compila el proyecto"
+	@echo "  make clean    - Elimina archivos compilados y resultados"
+	@echo "  make clean-obj- Elimina solo archivos objeto"
+	@echo "  make run      - Compila y ejecuta el programa"
+	@echo "  make help     - Muestra esta ayuda"
+	@echo ""
+
+.PHONY: all clean clean-obj run help
