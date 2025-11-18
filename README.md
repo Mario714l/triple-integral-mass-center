@@ -1,8 +1,5 @@
 # Cálculo de Masa y Centro de Masa mediante Integración Triple
 
-**Universidad Nacional de Colombia**  
-**Curso de Cálculo Vectorial**
-
 ## Descripción
 
 Este programa calcula la masa total y el centro de masa de un cuerpo tridimensional con densidad variable mediante integración numérica triple. Implementa dos métodos de integración:
